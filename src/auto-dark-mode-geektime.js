@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Auto Dark Mode for GeekTime
 // @namespace    http://tampermonkey.net/
-// @version      0.2
+// @version      0.1
 // @description  Works for desktop and mobile
 // @author       Avi (https://avi12.com)
 // @copyright    2026 Avi (https://avi12.com)
