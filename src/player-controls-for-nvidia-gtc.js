@@ -2,7 +2,7 @@
 // @name         Player controls for NVIDIA GTC
 // @namespace    http://tampermonkey.net/
 // @version      0.0
-// @description  Adds player controls
+// @description  Adds keyboard shortcuts for play/pause, seeking, muting, and playback speed
 // @author       Avi (https://avi12.com)
 // @copyright    2025 Avi (https://avi12.com)
 // @license      MIT
@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  const OBSERVER_OPTIONS = {childList: true, subtree: true};
+  const OBSERVER_OPTIONS = { childList: true, subtree: true };
 
   let elVideo;
   new MutationObserver((_, observer) => {
@@ -67,7 +67,7 @@
 
         const secondsToSeek = keyToSeekMapper[e.code];
 
-        const isBackward = Boolean(e.code.match(/KeyJ|ArrowLeft/));
+        const isBackward = /KeyJ|ArrowLeft/.test(e.code);
 
         if (isBackward) {
           elVideo.currentTime = Math.max(0, elVideo.currentTime - secondsToSeek);
@@ -140,5 +140,5 @@
           elVideo.currentTime = e.key / 10 * elVideo.duration;
         }
     }
-  })
+  });
 })();

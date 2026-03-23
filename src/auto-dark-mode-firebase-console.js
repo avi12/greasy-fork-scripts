@@ -2,7 +2,7 @@
 // @name         Auto Dark Mode for Firebase Console
 // @namespace    http://tampermonkey.net/
 // @version      0.2
-// @description  Works for desktop
+// @description  Automatically switches the theme based on your OS dark mode preference
 // @author       Avi (https://avi12.com)
 // @copyright    2025 Avi (https://avi12.com)
 // @license      MIT
@@ -32,5 +32,5 @@
     elThemeMenuToggle.click();
     const elThemeMenu = document.querySelector("#mat-menu-panel-1 > div > button:last-of-type");
     elThemeMenu.click();
-  }).observe(document, {childList: true, subtree: true});
+  }).observe(document, { childList: true, subtree: true });
 })();

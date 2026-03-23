@@ -2,7 +2,7 @@
 // @name         Player controls for Coursera
 // @namespace    http://tampermonkey.net/
 // @version      0.0
-// @description  Adds player controls
+// @description  Adds keyboard shortcuts for play/pause, seeking, volume, subtitles, playback speed, and lesson navigation
 // @author       Avi (https://avi12.com)
 // @copyright    2025 Avi (https://avi12.com)
 // @license      MIT
@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  const OBSERVER_OPTIONS = {childList: true, subtree: true};
+  const OBSERVER_OPTIONS = { childList: true, subtree: true };
 
   let elVideoContainer;
   let elVideo;
@@ -102,7 +102,7 @@
 
         const secondsToSeek = seekMapping[e.code];
 
-        const isBackward = Boolean(e.code.match(/KeyJ|ArrowLeft/));
+        const isBackward = /KeyJ|ArrowLeft/.test(e.code);
 
         if (isBackward) {
           elVideo.currentTime = Math.max(0, elVideo.currentTime - secondsToSeek);
@@ -117,11 +117,11 @@
         e.preventDefault();
 
         const volumeChangeRate = 0.05;
-        if (e.key === "ArrowUp") {
-          elVideo.volume = Math.min(1, elVideo.volume + volumeChangeRate);
-          return;
-        }
-        elVideo.volume = Math.max(0, elVideo.volume - volumeChangeRate);
+        const volumeMapping = {
+          ArrowUp: Math.min(1, elVideo.volume + volumeChangeRate),
+          ArrowDown: Math.max(0, elVideo.volume - volumeChangeRate)
+        };
+        elVideo.volume = volumeMapping[e.code];
         return;
       }
 
@@ -162,12 +162,14 @@
       }
 
       case "Home":
-        elVideo.currentTime = 0;
+      case "End": {
+        const homeEndMapping = {
+          Home: 0,
+          End: elVideo.duration
+        };
+        elVideo.currentTime = homeEndMapping[e.code];
         return;
-
-      case "End":
-        elVideo.currentTime = elVideo.duration;
-        return;
+      }
 
       default:
         if (!isNaN(e.key) && !e.ctrlKey && !document.activeElement.matches("input, textarea")) {

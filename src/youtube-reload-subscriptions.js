@@ -1,15 +1,17 @@
 // ==UserScript==
-// @name         Reload subscriptions
+// @name         Auto-Reload Subscriptions for YouTube
 // @namespace    http://tampermonkey.net/
 // @version      2025-07-13
-// @description  Reload YouTube subscriptions
-// @author       Avi
+// @description  Periodically reloads the subscriptions feed when new content is detected
+// @author       Avi (https://avi12.com)
+// @copyright    2025 Avi (https://avi12.com)
+// @license      MIT
 // @match        https://www.youtube.com/feed/subscriptions
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @grant        none
 // ==/UserScript==
 
-(function() {
+(function () {
   "use strict";
 
   let lastNonLiveVideoId;

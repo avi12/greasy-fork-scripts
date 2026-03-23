@@ -2,7 +2,7 @@
 // @name         Auto Dark Mode for Perfectionist
 // @namespace    http://tampermonkey.net/
 // @version      0.1
-// @description  Works for desktop
+// @description  Automatically switches the theme based on your OS dark mode preference
 // @author       Avi (https://avi12.com)
 // @copyright    2026 Avi (https://avi12.com)
 // @license      MIT

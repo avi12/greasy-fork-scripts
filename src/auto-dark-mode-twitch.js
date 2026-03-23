@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name         Auto Dark Mode for Twitch
-// @namespace    https://bengrant.dev
+// @namespace    http://tampermonkey.net/
 // @version      0.4
-// @description  Works for desktop
+// @description  Automatically switches the theme based on your OS dark mode preference
 // @author       Avi (https://avi12.com)
 // @copyright    2025 Avi (https://avi12.com)
 // @license      MIT
 // @match        https://www.twitch.tv/*
-// @icon         https://www.google.com/s2/favicons?domain=twitch.tv
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=twitch.tv
 // @grant        none
 // ==/UserScript==
 

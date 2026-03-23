@@ -2,7 +2,7 @@
 // @name         Player controls for Mako
 // @namespace    http://tampermonkey.net/
 // @version      0.0
-// @description  Adds player controls
+// @description  Adds keyboard shortcuts to change playback speed
 // @author       Avi (https://avi12.com)
 // @copyright    2025 Avi (https://avi12.com)
 // @license      MIT
@@ -49,5 +49,5 @@
       }
         break;
     }
-  })
+  });
 })();

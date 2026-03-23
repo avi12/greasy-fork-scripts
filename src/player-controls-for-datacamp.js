@@ -2,7 +2,7 @@
 // @name         Player controls for DataCamp
 // @namespace    http://tampermonkey.net/
 // @version      0.0
-// @description  Adds player controls
+// @description  Adds keyboard shortcuts: seek to start/end, change playback speed
 // @author       Avi (https://avi12.com)
 // @copyright    2025 Avi (https://avi12.com)
 // @license      MIT

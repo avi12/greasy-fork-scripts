@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name         Auto Dark Mode for Reddit
-// @namespace    https://bengrant.dev
+// @namespace    http://tampermonkey.net/
 // @version      0.3
-// @description  Works for desktop
+// @description  Automatically switches the theme based on your OS dark mode preference
 // @author       Avi (https://avi12.com)
 // @copyright    2025 Avi (https://avi12.com)
 // @license      MIT
 // @match        https://www.reddit.com/*
-// @icon         https://www.google.com/s2/favicons?domain=reddit.com
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=reddit.com
 // @grant        none
 // ==/UserScript==
 
@@ -25,17 +25,17 @@
    */
   const getElDarkToggle = () => document.querySelector("#darkmode-list-item faceplate-switch-input");
 
-  const OBSERVER_OPTIONS = {childList: true, subtree: true};
+  const OBSERVER_OPTIONS = { childList: true, subtree: true };
 
   function openProfileDrawerAndToggleTheme() {
-    const {activeElement} = document;
+    const { activeElement } = document;
     const elButtonProfile = getElButtonProfile();
     new MutationObserver((_, observer) => {
       const elDarkToggle = getElDarkToggle();
       if (!elDarkToggle) {
         return;
       }
-      const {shadowRoot} = elDarkToggle;
+      const { shadowRoot } = elDarkToggle;
       if (!shadowRoot) {
         return;
       }
@@ -73,7 +73,7 @@
   darkQuery.addEventListener("change", () => {
     const elDarkToggle = getElDarkToggle();
     if (elDarkToggle) {
-      const {activeElement} = document;
+      const { activeElement } = document;
       elDarkToggle.click();
       activeElement.focus();
       return;

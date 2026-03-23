@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Auto Dark Mode for GeekTime
+// @name         Auto Dark Mode for Geektime
 // @namespace    http://tampermonkey.net/
 // @version      0.1
-// @description  Works for desktop and mobile
+// @description  Automatically switches the theme based on your OS dark mode preference, on desktop and mobile
 // @author       Avi (https://avi12.com)
 // @copyright    2026 Avi (https://avi12.com)
 // @license      MIT
