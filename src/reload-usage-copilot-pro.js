@@ -1,9 +1,11 @@
 // ==UserScript==
-// @name         Update premium requests quota
+// @name         Auto-Refresh Premium Quota for GitHub Copilot
 // @namespace    http://tampermonkey.net/
 // @version      2025-08-13
-// @description  try to take over the world!
-// @author       Avi
+// @description  Automatically refreshes the premium requests quota display every 5 seconds
+// @author       Avi (https://avi12.com)
+// @copyright    2025 Avi (https://avi12.com)
+// @license      MIT
 // @match        https://github.com/settings/copilot/features
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=github.com
 // @grant        none
