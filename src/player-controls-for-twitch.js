@@ -1,5 +1,6 @@
 // ==UserScript==
 // @name         Player controls for Twitch
+// @version      0.0.2
 // @namespace    http://tampermonkey.net/
 // @version      2026-03-19
 // @description  Adds keyboard shortcuts for volume, playback speed, and seeking
@@ -117,6 +118,10 @@
   }
 
   document.addEventListener("keydown", async e => {
+    if (document.activeElement.matches("input, textarea, [role=textbox]")) {
+      return;
+    }
+
     switch (e.code) {
       case "Comma":
       case "Period":
