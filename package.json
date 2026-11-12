@@ -1,0 +1,21 @@
+{
+  "name": "greasy-fork-scripts",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "scripts": {
+    "lint": "pnpm lint:oxlint && pnpm lint:eslint",
+    "lint:oxlint": "oxlint src/reload-usage-openai.js test eslint.config.js",
+    "lint:eslint": "eslint --concurrency 2 --cache --cache-location node_modules/.cache/eslint/ src/reload-usage-openai.js test eslint.config.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "eslint": "^10.14.0",
+    "eslint-config-avi12": "github:avi12/lint-config#v0.2.1&path:/packages/eslint-config",
+    "globals": "^17.14.0",
+    "oxlint": "^1.93.0",
+    "oxlint-config-avi12": "github:avi12/lint-config#v0.2.1&path:/packages/oxlint-config",
+    "oxlint-plugin-naming": "github:avi12/lint-config#v0.2.1&path:/packages/oxlint-plugin-naming",
+    "typescript": "^6.0.3"
+  }
+}
