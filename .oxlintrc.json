@@ -1,11 +1,9 @@
 {
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": [
-    "./node_modules/oxlint-config-avi12/oxlint.json",
+    "./node_modules/oxlint-config-avi12/browser.json",
     "./node_modules/oxlint-plugin-naming/preset.json"
   ],
-  "env": {
-    "browser": true
-  },
   "globals": {
     "GM": "readonly",
     "GM_addStyle": "readonly",
@@ -24,20 +22,25 @@
         "allowedNames": [
           {
             "reason": "ChatGPT's usage endpoint spells its response keys in snake_case",
-            "names": ["used_percent", "reset_at", "rate_limit", "primary_window", "secondary_window"]
+            "names": [
+              "used_percent",
+              "reset_at",
+              "rate_limit",
+              "primary_window",
+              "secondary_window"
+            ]
           },
           {
             "reason": "HTTP header name",
-            "names": ["Authorization"]
-          }
-        ],
-        "fileOverrides": [
-          {
-            "reason": "Userscript manager globals are spelled GM_*",
-            "files": ["eslint.config.js"]
+            "names": [
+              "Authorization"
+            ]
           }
         ]
       }
     ]
-  }
+  },
+  "ignorePatterns": [
+    "node_modules/**"
+  ]
 }
