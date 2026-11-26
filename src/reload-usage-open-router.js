@@ -14,6 +14,8 @@
 (function () {
   "use strict";
 
+  const reloadIntervalMs = 5000;
+
   function getRelativeTime(dateString) {
     const now = new Date();
     const pastDate = new Date(dateString);
@@ -70,12 +72,12 @@
 
     const trs = elTable.querySelectorAll("tbody tr");
     elTranactionsAmount.textContent = `${credits.length} in total`;
-    credits.forEach((credit, i) => {
-      const { amount, created_at } = credit;
-      const date = new Date(created_at);
-      trs[i].children[0].textContent = getRelativeTime(date);
-      trs[i].children[0].title = date.toString();
-      trs[i].children[1].textContent = amount.toString().toFixed(2);
-    });
-  }, 5000);
+    for (const [index, credit] of credits.entries()) {
+      const { amount, created_at: createdAt } = credit;
+      const date = new Date(createdAt);
+      trs[index].children[0].textContent = getRelativeTime(date);
+      trs[index].children[0].title = date.toString();
+      trs[index].children[1].textContent = Number(amount).toFixed(2);
+    }
+  }, reloadIntervalMs);
 })();
