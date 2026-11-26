@@ -23,8 +23,8 @@
     document.documentElement.dataset.theme = isDarkTheme ? "dark" : "light";
   }
 
-  darkQuery.addEventListener("change", e => {
-    setTheme(e.matches);
+  darkQuery.addEventListener("change", event => {
+    setTheme(event.matches);
   });
 
   setTheme(darkQuery.matches);

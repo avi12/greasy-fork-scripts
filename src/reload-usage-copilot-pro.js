@@ -14,6 +14,8 @@
 (function () {
   "use strict";
 
+  const reloadIntervalMs = 5000;
+
   const elProgress = document.querySelector("#copilot_overages_progress_bar .Progress-item");
   const elPercentage = document.querySelector("#copilot-overages-usage .d-inline-flex .d-inline-flex div");
 
@@ -29,5 +31,5 @@
     const consumed = (100 - json.quotas.remaining.premiumInteractionsPercentage).toFixed(1);
     elProgress.style.width = `${consumed}%`;
     elPercentage.textContent = `${consumed}%`;
-  }, 5000);
+  }, reloadIntervalMs);
 })();

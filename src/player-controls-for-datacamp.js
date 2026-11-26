@@ -14,11 +14,11 @@
 (function () {
   "use strict";
 
-  document.addEventListener("keydown", e => {
+  document.addEventListener("keydown", event => {
     const elPlaybackRateCurrent = document.querySelector(".vjs-menu-item[aria-checked=true]");
     const elVideo = document.querySelector("video");
 
-    switch (e.code) {
+    switch (event.code) {
       case "Home":
         elVideo.currentTime = 0;
         break;
@@ -28,7 +28,7 @@
         break;
 
       case "Comma":
-        if (!e.shiftKey) {
+        if (!event.shiftKey) {
           return;
         }
 
@@ -37,7 +37,7 @@
         break;
 
       case "Period":
-        if (!e.shiftKey) {
+        if (!event.shiftKey) {
           return;
         }
 

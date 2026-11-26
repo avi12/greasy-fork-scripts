@@ -52,7 +52,7 @@
     return document.querySelector("[role=menuitem][aria-hidden=false]");
   }
 
-  function waitForThemeToggleItem(targetContainer, observerOptions) {
+  function waitForThemeToggleItem({ targetContainer, observerOptions }) {
     return new Promise(resolve => {
       const initialCheck = getThemeToggleItem();
       if (initialCheck) {
@@ -69,7 +69,7 @@
     });
   }
 
-  async function openMenuAndToggleTheme(elSettings, activeElement) {
+  async function openMenuAndToggleTheme({ elSettings, activeElement }) {
     const elMenu = document.querySelector("[aria-haspopup][aria-hidden]");
 
     simulateMouseClick(elSettings);
@@ -85,7 +85,10 @@
           subtree: true
         };
 
-    const themeToggleItem = await waitForThemeToggleItem(targetContainer, observerOptions);
+    const themeToggleItem = await waitForThemeToggleItem({
+      targetContainer,
+      observerOptions
+    });
 
     simulateMouseClick(themeToggleItem);
     restoreUserFocus(activeElement);
@@ -101,7 +104,10 @@
       return;
     }
 
-    await openMenuAndToggleTheme(elSettings, document.activeElement);
+    await openMenuAndToggleTheme({
+      elSettings,
+      activeElement: document.activeElement
+    });
   }
 
   function handleSystemThemeChange(mediaQueryEvent) {

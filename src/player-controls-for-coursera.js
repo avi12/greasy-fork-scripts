@@ -14,7 +14,9 @@
 (function () {
   "use strict";
 
-  const OBSERVER_OPTIONS = {
+  const digitKeyCount = 10;
+
+  const observerOptions = {
     childList: true,
     subtree: true
   };
@@ -33,11 +35,11 @@
     addIdleListener();
     observer.disconnect();
   });
-  observerVideoControls.observe(document, OBSERVER_OPTIONS);
+  observerVideoControls.observe(document, observerOptions);
 
   new MutationObserver(() => {
-    observerVideoControls.observe(document, OBSERVER_OPTIONS);
-  }).observe(document.querySelector("title"), OBSERVER_OPTIONS);
+    observerVideoControls.observe(document, observerOptions);
+  }).observe(document.querySelector("title"), observerOptions);
 
   document.addEventListener("click", () => {
     const isElementVideoDiv = document.activeElement === document.querySelector(".video-js");
@@ -61,20 +63,20 @@
     elPlayToggle.click();
   }
 
-  document.addEventListener("keydown", e => {
-    if (e.target.matches("input, textarea")) {
+  document.addEventListener("keydown", event => {
+    if (event.target.matches("input, textarea")) {
       return;
     }
 
-    switch (e.code) {
+    switch (event.code) {
       case "KeyP":
       case "KeyN": {
-        if (!e.shiftKey) {
+        if (!event.shiftKey) {
           return;
         }
 
         const [elButtonPrevious, elButtonNext] = [...document.querySelectorAll(".rc-PreviousAndNextItem a")];
-        if (e.code === "KeyP") {
+        if (event.code === "KeyP") {
           elButtonPrevious.click();
           return;
         }
@@ -88,10 +90,10 @@
       return;
     }
 
-    switch (e.code) {
+    switch (event.code) {
       case "KeyK":
       case "Space":
-        e.preventDefault();
+        event.preventDefault();
         clickPlay();
         break;
 
@@ -107,9 +109,9 @@
             ArrowRight: 5
           };
 
-          const secondsToSeek = seekMapping[e.code];
+          const secondsToSeek = seekMapping[event.code];
 
-          const isBackward = /KeyJ|ArrowLeft/.test(e.code);
+          const isBackward = /KeyJ|ArrowLeft/.test(event.code);
           if (isBackward) {
             elVideo.currentTime = Math.max(0, elVideo.currentTime - secondsToSeek);
           } else {
@@ -120,14 +122,14 @@
 
       case "ArrowUp":
       case "ArrowDown": {
-        e.preventDefault();
+        event.preventDefault();
 
         const volumeChangeRate = 0.05;
         const volumeMapping = {
           ArrowUp: Math.min(1, elVideo.volume + volumeChangeRate),
           ArrowDown: Math.max(0, elVideo.volume - volumeChangeRate)
         };
-        elVideo.volume = volumeMapping[e.code];
+        elVideo.volume = volumeMapping[event.code];
         return;
       }
 
@@ -154,7 +156,7 @@
 
       case "Comma":
       case "Period": {
-        if (!e.shiftKey) {
+        if (!event.shiftKey) {
           return;
         }
 
@@ -164,7 +166,7 @@
         };
 
         const elPlaybackButton = document.querySelector(
-          `.playback-rate-change-controls button:has(.cif-${keyToButtons[e.code]})`
+          `.playback-rate-change-controls button:has(.cif-${keyToButtons[event.code]})`
         );
         elPlaybackButton.click();
         return;
@@ -176,13 +178,14 @@
           Home: 0,
           End: elVideo.duration
         };
-        elVideo.currentTime = homeEndMapping[e.code];
+        elVideo.currentTime = homeEndMapping[event.code];
         return;
       }
 
       default:
-        if (!isNaN(e.key) && !e.ctrlKey && !document.activeElement.matches("input, textarea")) {
-          elVideo.currentTime = (e.key / 10) * elVideo.duration;
+        const isDigitKey = !isNaN(event.key) && !event.ctrlKey && !document.activeElement.matches("input, textarea");
+        if (isDigitKey) {
+          elVideo.currentTime = (event.key / digitKeyCount) * elVideo.duration;
         }
     }
   });
@@ -194,16 +197,17 @@
   function addIdleListener() {
     let timeoutMouseMove;
 
-    const secondsBeforeHidingControls = 1;
+    const msBeforeHidingControls = 1000;
 
-    const onMouseMoveOrSeeked = () => {
+    function onMouseMoveOrSeeked() {
       clearTimeout(timeoutMouseMove);
       timeoutMouseMove = setTimeout(() => {
-        if (document.webkitIsFullScreen && !getIsPaused()) {
+        const isFullscreenPlaying = document.webkitIsFullScreen && !getIsPaused();
+        if (isFullscreenPlaying) {
           hidePlayerControls();
         }
-      }, secondsBeforeHidingControls * 1000);
-    };
+      }, msBeforeHidingControls);
+    }
     elVideoContainer.addEventListener("mousemove", onMouseMoveOrSeeked);
 
     elVideo.addEventListener("pause", () => {

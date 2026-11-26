@@ -15,13 +15,13 @@
 (function () {
   "use strict";
 
-  document.addEventListener("keydown", e => {
-    switch (e.code) {
+  document.addEventListener("keydown", event => {
+    switch (event.code) {
       // Playback speed
       case "Comma":
       case "Period":
         {
-          if (!e.shiftKey) {
+          if (!event.shiftKey) {
             return;
           }
 
@@ -42,7 +42,7 @@
             Comma: iSpeedCurrent + 1,
             Period: iSpeedCurrent - 1
           };
-          const elSpeedToChangeTo = elPlaybackSpeedButtons[keyToElementMapper[e.code]];
+          const elSpeedToChangeTo = elPlaybackSpeedButtons[keyToElementMapper[event.code]];
           if (elSpeedToChangeTo) {
             elSpeedToChangeTo.click();
             return;

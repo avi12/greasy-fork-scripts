@@ -15,8 +15,8 @@
   "use strict";
 
   const darkQuery = matchMedia("(prefers-color-scheme: dark)");
-  darkQuery.addEventListener("change", e => {
-    const theme = e.matches ? "dark" : "light";
+  darkQuery.addEventListener("change", event => {
+    const theme = event.matches ? "dark" : "light";
     document.body.classList.value = document.body.classList.value.replace(
       /fire-scheme-(light|dark)/,
       `fire-scheme-${theme}`

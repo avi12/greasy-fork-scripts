@@ -15,7 +15,9 @@
 (function () {
   "use strict";
 
-  const SELECTORS = {
+  const digitKeyCount = 10;
+
+  const selectors = {
     settings: "[aria-label=Settings]",
     speedMenuItem: "[data-a-target=player-settings-menu-item-speed]",
     speedActive: "[name=playback-speed][checked]",
@@ -56,17 +58,17 @@
    * @param {HTMLElement} elActiveBefore
    * @returns {Promise<void>}
    */
-  async function handlePlaybackSpeed(keyCode, elActiveBefore) {
-    const elSettings = document.querySelector(SELECTORS.settings);
+  async function handlePlaybackSpeed({ keyCode, elActiveBefore }) {
+    const elSettings = document.querySelector(selectors.settings);
     const keyToSide = {
       Comma: "previousElementSibling",
       Period: "nextElementSibling"
     };
 
     elSettings.click();
-    await elWait(SELECTORS.menuContainer);
+    await elWait(selectors.menuContainer);
 
-    const elSpeedMenu = document.querySelector(SELECTORS.speedMenuItem);
+    const elSpeedMenu = document.querySelector(selectors.speedMenuItem);
     if (!elSpeedMenu) {
       elSettings.click();
       elActiveBefore.focus();
@@ -74,16 +76,16 @@
     }
 
     elSpeedMenu.click();
-    const elActiveInput = await elWait(SELECTORS.speedActive);
-    const { parentElement: elParent } = elActiveInput.closest(SELECTORS.menuItemRadio);
+    const elActiveInput = await elWait(selectors.speedActive);
+    const { parentElement: elParent } = elActiveInput.closest(selectors.menuItemRadio);
 
-    elParent[keyToSide[keyCode]]?.querySelector(SELECTORS.speedLabel)?.click();
+    elParent[keyToSide[keyCode]]?.querySelector(selectors.speedLabel)?.click();
     elSettings.click();
     elActiveBefore.focus();
   }
 
   function handleSeek(fraction) {
-    const elSeekbar = document.querySelector(SELECTORS.seekbar);
+    const elSeekbar = document.querySelector(selectors.seekbar);
     if (!elSeekbar) {
       return;
     }
@@ -122,34 +124,37 @@
     elVolume.dispatchEvent(new Event("input", { bubbles: true }));
   }
 
-  document.addEventListener("keydown", async e => {
+  document.addEventListener("keydown", async event => {
     if (document.activeElement.matches("input, textarea, [role=textbox]")) {
       return;
     }
 
-    switch (e.code) {
+    switch (event.code) {
       case "Comma":
       case "Period":
-        if (e.shiftKey) {
-          await handlePlaybackSpeed(e.code, document.activeElement);
+        if (event.shiftKey) {
+          await handlePlaybackSpeed({
+            keyCode: event.code,
+            elActiveBefore: document.activeElement
+          });
         }
 
         break;
 
       case "ArrowUp":
       case "ArrowDown":
-        e.preventDefault();
-        handleVolumeChange(e.code);
+        event.preventDefault();
+        handleVolumeChange(event.code);
         break;
 
       case "Home":
-        e.preventDefault();
+        event.preventDefault();
         handleSeek(0);
         break;
 
       case "End":
         {
-          e.preventDefault();
+          event.preventDefault();
           const elStrongs = document.querySelectorAll("strong");
           const elLive = elStrongs.values().find(elStrong => elStrong.textContent.trim() === "LIVE");
           elLive?.click();
@@ -157,8 +162,9 @@
         break;
 
       default:
-        if (!isNaN(e.key) && !e.ctrlKey) {
-          handleSeek(Number(e.key) / 10);
+        const isDigitKey = !isNaN(event.key) && !event.ctrlKey;
+        if (isDigitKey) {
+          handleSeek(Number(event.key) / digitKeyCount);
         }
     }
   });

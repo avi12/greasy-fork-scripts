@@ -17,8 +17,10 @@
   /**
    * @returns {HTMLButtonElement}
    */
-  const getElButtonProfile = () => document.querySelector("button[data-a-target=user-menu-toggle]");
-  const OBSERVER_OPTIONS = {
+  function getElButtonProfile() {
+    return document.querySelector("button[data-a-target=user-menu-toggle]");
+  }
+  const observerOptions = {
     childList: true,
     subtree: true
   };
@@ -38,7 +40,7 @@
       elDarkToggle.click();
       elButtonProfile.click();
       activeElement.focus();
-    }).observe(document, OBSERVER_OPTIONS);
+    }).observe(document, observerOptions);
     elButtonProfile.click();
   }
 
@@ -58,7 +60,7 @@
     }
 
     setTheme();
-  }).observe(document, OBSERVER_OPTIONS);
+  }).observe(document, observerOptions);
 
   darkQuery.addEventListener("change", setTheme);
 })();

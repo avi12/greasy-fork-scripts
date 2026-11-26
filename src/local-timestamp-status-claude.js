@@ -12,6 +12,8 @@
 (function () {
   "use strict";
 
+  const tickIntervalMs = 1000;
+
   function updateRelativeText(elDate) {
     const elTicker = elDate.querySelector(".relative-ticker");
     if (elTicker) {
@@ -77,7 +79,8 @@
     ];
 
     for (const { unit, seconds } of units) {
-      if (Math.abs(diffInSeconds) >= seconds || unit === "second") {
+      const isFittingUnit = Math.abs(diffInSeconds) >= seconds || unit === "second";
+      if (isFittingUnit) {
         const value = Math.round(diffInSeconds / seconds);
         return new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(value, unit);
       }
@@ -95,5 +98,5 @@
     for (const elDate of document.querySelectorAll(".update small[data-timestamp]")) {
       updateRelativeText(elDate);
     }
-  }, 1000);
+  }, tickIntervalMs);
 })();

@@ -14,6 +14,8 @@
 (function () {
   "use strict";
 
+  const checkIntervalMs = 5000;
+
   let lastNonLiveVideoId;
   let lastLiveVideoId;
 
@@ -27,32 +29,34 @@
     for (const contentItem of contents) {
       const videoRenderer = contentItem.richItemRenderer?.content?.videoRenderer;
       const videoId = videoRenderer?.videoId;
-      if (videoId) {
-        const isLive = videoRenderer.badges?.[0]?.metadataBadgeRenderer?.label === "LIVE";
-        if (isLive) {
-          if (!lastLiveVideoId) {
-            lastLiveVideoId = videoId;
-            return;
-          }
+      if (!videoId) {
+        continue;
+      }
 
-          if (lastLiveVideoId !== videoId) {
-            location.reload();
-          }
-
+      const isLive = videoRenderer.badges?.[0]?.metadataBadgeRenderer?.label === "LIVE";
+      if (isLive) {
+        if (!lastLiveVideoId) {
+          lastLiveVideoId = videoId;
           return;
         }
 
-        if (!lastNonLiveVideoId) {
-          lastNonLiveVideoId = videoId;
-          return;
-        }
-
-        if (lastNonLiveVideoId !== videoId) {
+        if (lastLiveVideoId !== videoId) {
           location.reload();
         }
 
         return;
       }
+
+      if (!lastNonLiveVideoId) {
+        lastNonLiveVideoId = videoId;
+        return;
+      }
+
+      if (lastNonLiveVideoId !== videoId) {
+        location.reload();
+      }
+
+      return;
     }
-  }, 5000);
+  }, checkIntervalMs);
 })();

@@ -14,6 +14,8 @@
 (function () {
   "use strict";
 
+  const reloadIntervalMs = 5000;
+
   new MutationObserver((_, observer) => {
     const elReloadUsage = document.querySelector("[aria-label*=Refresh]");
     if (!elReloadUsage) {
@@ -23,7 +25,7 @@
     observer.disconnect();
     setInterval(() => {
       elReloadUsage.click();
-    }, 5000);
+    }, reloadIntervalMs);
   }).observe(document, {
     childList: true,
     subtree: true

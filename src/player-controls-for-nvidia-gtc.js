@@ -14,7 +14,9 @@
 (function () {
   "use strict";
 
-  const OBSERVER_OPTIONS = {
+  const digitKeyCount = 10;
+
+  const observerOptions = {
     childList: true,
     subtree: true
   };
@@ -33,18 +35,18 @@
     if (elInitialMute) {
       elInitialMute.click();
     }
-  }).observe(document, OBSERVER_OPTIONS);
+  }).observe(document, observerOptions);
 
-  document.addEventListener("keydown", async e => {
+  document.addEventListener("keydown", async event => {
     if (!elVideo) {
       return;
     }
 
-    switch (e.code) {
+    switch (event.code) {
       // Pause/play
       case "KeyK":
       case "Space":
-        e.preventDefault();
+        event.preventDefault();
 
         if (elVideo.paused) {
           await elVideo.play();
@@ -71,9 +73,9 @@
             ArrowRight: 5
           };
 
-          const secondsToSeek = keyToSeekMapper[e.code];
+          const secondsToSeek = keyToSeekMapper[event.code];
 
-          const isBackward = /KeyJ|ArrowLeft/.test(e.code);
+          const isBackward = /KeyJ|ArrowLeft/.test(event.code);
           if (isBackward) {
             elVideo.currentTime = Math.max(0, elVideo.currentTime - secondsToSeek);
           } else {
@@ -94,7 +96,7 @@
       case "Comma":
       case "Period":
         {
-          if (!e.shiftKey) {
+          if (!event.shiftKey) {
             return;
           }
 
@@ -113,7 +115,7 @@
                 Comma: "previousElementSibling",
                 Period: "nextElementSibling"
               };
-              const elSpeedToChangeTo = elSpeedCurrent[keyToElementMapper[e.code]];
+              const elSpeedToChangeTo = elSpeedCurrent[keyToElementMapper[event.code]];
               if (elSpeedToChangeTo) {
                 elSpeedToChangeTo.click();
               } else {
@@ -121,9 +123,9 @@
               }
 
               elVideo.click();
-            }).observe(elSpeedSetting, OBSERVER_OPTIONS);
+            }).observe(elSpeedSetting, observerOptions);
             elSpeedSetting.click();
-          }).observe(elSettingsButtonContainer, OBSERVER_OPTIONS);
+          }).observe(elSettingsButtonContainer, observerOptions);
 
           elSettingsButton.click();
         }
@@ -137,14 +139,15 @@
             Home: 0,
             End: elVideo.duration
           };
-          elVideo.currentTime = keyToSeekMapper[e.code];
+          elVideo.currentTime = keyToSeekMapper[event.code];
         }
         break;
 
       // Seek to percentage
       default:
-        if (!isNaN(e.key) && !e.ctrlKey) {
-          elVideo.currentTime = (e.key / 10) * elVideo.duration;
+        const isDigitKey = !isNaN(event.key) && !event.ctrlKey;
+        if (isDigitKey) {
+          elVideo.currentTime = (event.key / digitKeyCount) * elVideo.duration;
         }
     }
   });

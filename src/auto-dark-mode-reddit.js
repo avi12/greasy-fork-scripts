@@ -17,15 +17,19 @@
   /**
    * @returns {HTMLButtonElement}
    */
-  const getElButtonProfile = () => document.querySelector("button#expand-user-drawer-button");
+  function getElButtonProfile() {
+    return document.querySelector("button#expand-user-drawer-button");
+  }
 
   // noinspection CssInvalidHtmlTagReference
   /**
    * @returns {HTMLElement}
    */
-  const getElDarkToggle = () => document.querySelector("#darkmode-list-item faceplate-switch-input");
+  function getElDarkToggle() {
+    return document.querySelector("#darkmode-list-item faceplate-switch-input");
+  }
 
-  const OBSERVER_OPTIONS = {
+  const observerOptions = {
     childList: true,
     subtree: true
   };
@@ -55,7 +59,7 @@
         elButtonProfile.click();
         activeElement.focus();
       });
-    }).observe(document, OBSERVER_OPTIONS);
+    }).observe(document, observerOptions);
     elButtonProfile.click();
   }
 
@@ -75,7 +79,7 @@
     }
 
     openProfileDrawerAndToggleTheme();
-  }).observe(document, OBSERVER_OPTIONS);
+  }).observe(document, observerOptions);
 
   darkQuery.addEventListener("change", () => {
     const elDarkToggle = getElDarkToggle();
