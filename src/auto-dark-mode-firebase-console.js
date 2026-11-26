@@ -17,7 +17,10 @@
   const darkQuery = matchMedia("(prefers-color-scheme: dark)");
   darkQuery.addEventListener("change", e => {
     const theme = e.matches ? "dark" : "light";
-    document.body.classList.value = document.body.classList.value.replace(/fire-scheme-(light|dark)/, `fire-scheme-${theme}`);
+    document.body.classList.value = document.body.classList.value.replace(
+      /fire-scheme-(light|dark)/,
+      `fire-scheme-${theme}`
+    );
     document.documentElement.style.colorScheme = theme;
   });
 
@@ -32,5 +35,8 @@
     elThemeMenuToggle.click();
     const elThemeMenu = document.querySelector("#mat-menu-panel-1 > div > button:last-of-type");
     elThemeMenu.click();
-  }).observe(document, { childList: true, subtree: true });
+  }).observe(document, {
+    childList: true,
+    subtree: true
+  });
 })();

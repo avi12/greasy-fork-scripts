@@ -12,7 +12,7 @@
 // ==/UserScript==
 
 (function () {
-  'use strict';
+  "use strict";
 
   function getRelativeTime(dateString) {
     const now = new Date();
@@ -25,32 +25,31 @@
     const day = 24 * hour;
     const approxMonthMs = 30 * day;
 
-    const rtfAlways = new Intl.RelativeTimeFormat('en', { numeric: 'always' });
+    const rtfAlways = new Intl.RelativeTimeFormat("en", { numeric: "always" });
 
     const absDiffMs = Math.abs(diffMs);
-
     if (absDiffMs < minute) {
       const diffSeconds = Math.round(diffMs / second);
-      return rtfAlways.format(diffSeconds, 'second');
+      return rtfAlways.format(diffSeconds, "second");
     }
 
     if (absDiffMs < hour) {
       const diffMinutes = Math.round(diffMs / minute);
-      return rtfAlways.format(diffMinutes, 'minute');
+      return rtfAlways.format(diffMinutes, "minute");
     }
 
     if (absDiffMs < day) {
       const diffHours = Math.round(diffMs / hour);
-      return rtfAlways.format(diffHours, 'hour');
+      return rtfAlways.format(diffHours, "hour");
     }
 
     if (absDiffMs < approxMonthMs) {
       const diffDays = Math.round(diffMs / day);
-      return rtfAlways.format(diffDays, 'day');
+      return rtfAlways.format(diffDays, "day");
     }
 
     const diffMonths = (pastDate.getFullYear() - now.getFullYear()) * 12 + (pastDate.getMonth() - now.getMonth());
-    return rtfAlways.format(diffMonths, 'month');
+    return rtfAlways.format(diffMonths, "month");
   }
 
   setInterval(async () => {
@@ -62,7 +61,6 @@
     const elPaymentHistory = elTable.parentElement.previousElementSibling.querySelector("button");
 
     let elTranactionsAmount = elPaymentHistory.previousElementSibling;
-
     if (!elTranactionsAmount) {
       elPaymentHistory.insertAdjacentHTML("beforebegin", `<span class="transactions-amount"></span>`);
       elTranactionsAmount = elPaymentHistory.previousElementSibling;
@@ -74,10 +72,10 @@
     elTranactionsAmount.textContent = `${credits.length} in total`;
     credits.forEach((credit, i) => {
       const { amount, created_at } = credit;
-      const date = new Date(created_at)
+      const date = new Date(created_at);
       trs[i].children[0].textContent = getRelativeTime(date);
       trs[i].children[0].title = date.toString();
       trs[i].children[1].textContent = amount.toString().toFixed(2);
     });
-  }, 5000)
+  }, 5000);
 })();

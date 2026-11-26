@@ -18,11 +18,13 @@
   const elPercentage = document.querySelector("#copilot-overages-usage .d-inline-flex .d-inline-flex div");
 
   setInterval(async () => {
-    const json = await (await fetch("https://github.com/github-copilot/chat/entitlement", {
-      headers: {
-        Accept: "application/json"
-      }
-    })).json();
+    const json = await (
+      await fetch("https://github.com/github-copilot/chat/entitlement", {
+        headers: {
+          Accept: "application/json"
+        }
+      })
+    ).json();
 
     const consumed = (100 - json.quotas.remaining.premiumInteractionsPercentage).toFixed(1);
     elProgress.style.width = `${consumed}%`;

@@ -14,16 +14,21 @@
 (function () {
   "use strict";
 
-  const OBSERVER_OPTIONS = { childList: true, subtree: true };
+  const OBSERVER_OPTIONS = {
+    childList: true,
+    subtree: true
+  };
 
   let elVideoContainer;
   let elVideo;
 
   const observerVideoControls = new MutationObserver(async (_, observer) => {
     elVideo = document.querySelector(".item-page-content video");
+
     if (!elVideo?.id) {
       return;
     }
+
     elVideoContainer = document.querySelector("#persistent_fullscreen");
     addIdleListener();
     observer.disconnect();
@@ -73,6 +78,7 @@
           elButtonPrevious.click();
           return;
         }
+
         elButtonNext.click();
         return;
       }
@@ -92,24 +98,24 @@
       case "KeyJ":
       case "KeyL":
       case "ArrowLeft":
-      case "ArrowRight": {
-        const seekMapping = {
-          KeyJ: 10,
-          KeyL: 10,
-          ArrowLeft: 5,
-          ArrowRight: 5
-        };
+      case "ArrowRight":
+        {
+          const seekMapping = {
+            KeyJ: 10,
+            KeyL: 10,
+            ArrowLeft: 5,
+            ArrowRight: 5
+          };
 
-        const secondsToSeek = seekMapping[e.code];
+          const secondsToSeek = seekMapping[e.code];
 
-        const isBackward = /KeyJ|ArrowLeft/.test(e.code);
-
-        if (isBackward) {
-          elVideo.currentTime = Math.max(0, elVideo.currentTime - secondsToSeek);
-        } else {
-          elVideo.currentTime = Math.min(elVideo.duration, elVideo.currentTime + secondsToSeek);
+          const isBackward = /KeyJ|ArrowLeft/.test(e.code);
+          if (isBackward) {
+            elVideo.currentTime = Math.max(0, elVideo.currentTime - secondsToSeek);
+          } else {
+            elVideo.currentTime = Math.min(elVideo.duration, elVideo.currentTime + secondsToSeek);
+          }
         }
-      }
         break;
 
       case "ArrowUp":
@@ -140,6 +146,7 @@
           elSubtitles[0].click();
           return;
         }
+
         const elEnglishSubtitle = elSubtitles.find(elSubtitle => elSubtitle.textContent.includes("English"));
         elEnglishSubtitle.click();
         return;
@@ -156,7 +163,9 @@
           Period: "plus"
         };
 
-        const elPlaybackButton = document.querySelector(`.playback-rate-change-controls button:has(.cif-${keyToButtons[e.code]})`);
+        const elPlaybackButton = document.querySelector(
+          `.playback-rate-change-controls button:has(.cif-${keyToButtons[e.code]})`
+        );
         elPlaybackButton.click();
         return;
       }

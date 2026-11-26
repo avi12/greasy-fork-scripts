@@ -41,9 +41,13 @@
         if (!elFound) {
           return;
         }
+
         observer.disconnect();
         resolve(elFound);
-      }).observe(document, { childList: true, subtree: true });
+      }).observe(document, {
+        childList: true,
+        subtree: true
+      });
     });
   }
 
@@ -86,11 +90,12 @@
 
     const { left, width } = elSeekbar.getBoundingClientRect();
     const seekbarOffset = fraction * width;
-    elSeekbar.dispatchEvent(new MouseEvent("click", {
+    elSeekbar.dispatchEvent(
+      new MouseEvent("click", {
         bubbles: true,
         clientX: left + seekbarOffset
-      }
-    ));
+      })
+    );
   }
 
   /**
@@ -128,6 +133,7 @@
         if (e.shiftKey) {
           await handlePlaybackSpeed(e.code, document.activeElement);
         }
+
         break;
 
       case "ArrowUp":
@@ -141,12 +147,13 @@
         handleSeek(0);
         break;
 
-      case "End": {
-        e.preventDefault();
-        const elStrongs = document.querySelectorAll("strong");
-        const elLive = elStrongs.values().find(elStrong => elStrong.textContent.trim() === "LIVE");
-        elLive?.click();
-      }
+      case "End":
+        {
+          e.preventDefault();
+          const elStrongs = document.querySelectorAll("strong");
+          const elLive = elStrongs.values().find(elStrong => elStrong.textContent.trim() === "LIVE");
+          elLive?.click();
+        }
         break;
 
       default:

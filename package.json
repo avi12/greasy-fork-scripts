@@ -2,7 +2,6 @@
   "name": "greasy-fork-scripts",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.13.1",
   "scripts": {
     "lint": "avi12-lint",
     "lint:fix": "avi12-lint --fix",
@@ -16,5 +15,6 @@
     "oxlint-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/oxlint-config",
     "oxlint-plugin-naming": "github:avi12/lint-config#v0.11.0&path:/packages/oxlint-plugin-naming",
     "typescript": "^6.0.3"
-  }
+  },
+  "packageManager": "pnpm@11.13.1"
 }

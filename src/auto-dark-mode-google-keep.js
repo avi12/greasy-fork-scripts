@@ -21,7 +21,6 @@
    */
   function getCurrentAppTheme() {
     const themeStylesheets = Array.from(document.querySelectorAll("link[href*='am=AAAY']"));
-
     if (themeStylesheets.length === 0) {
       return "light";
     }
@@ -56,7 +55,6 @@
   function waitForThemeToggleItem(targetContainer, observerOptions) {
     return new Promise(resolve => {
       const initialCheck = getThemeToggleItem();
-
       if (initialCheck) {
         return resolve(initialCheck);
       }
@@ -78,8 +76,14 @@
 
     const targetContainer = elMenu || document;
     const observerOptions = elMenu
-      ? { attributes: true, attributeFilter: ["aria-hidden"] }
-      : { childList: true, subtree: true };
+      ? {
+          attributes: true,
+          attributeFilter: ["aria-hidden"]
+        }
+      : {
+          childList: true,
+          subtree: true
+        };
 
     const themeToggleItem = await waitForThemeToggleItem(targetContainer, observerOptions);
 

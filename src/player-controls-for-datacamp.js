@@ -31,6 +31,7 @@
         if (!e.shiftKey) {
           return;
         }
+
         elPlaybackRateCurrent.nextElementSibling?.click();
         elVideo.focus();
         break;
@@ -39,6 +40,7 @@
         if (!e.shiftKey) {
           return;
         }
+
         elPlaybackRateCurrent.previousElementSibling?.click();
         elVideo.focus();
         break;

@@ -9,8 +9,8 @@
 // @grant        none
 // ==/UserScript==
 
-(function() {
-  'use strict';
+(function () {
+  "use strict";
 
   function updateRelativeText(elDate) {
     const elTicker = elDate.querySelector(".relative-ticker");
@@ -46,26 +46,50 @@
     const diffInSeconds = Math.round((date - new Date()) / 1000);
 
     const units = [
-      { unit: 'year', seconds: 31536000 },
-      { unit: 'month', seconds: 2592000 },
-      { unit: 'week', seconds: 604800 },
-      { unit: 'day', seconds: 86400 },
-      { unit: 'hour', seconds: 3600 },
-      { unit: 'minute', seconds: 60 },
-      { unit: 'second', seconds: 1 }
+      {
+        unit: "year",
+        seconds: 31536000
+      },
+      {
+        unit: "month",
+        seconds: 2592000
+      },
+      {
+        unit: "week",
+        seconds: 604800
+      },
+      {
+        unit: "day",
+        seconds: 86400
+      },
+      {
+        unit: "hour",
+        seconds: 3600
+      },
+      {
+        unit: "minute",
+        seconds: 60
+      },
+      {
+        unit: "second",
+        seconds: 1
+      }
     ];
 
     for (const { unit, seconds } of units) {
       if (Math.abs(diffInSeconds) >= seconds || unit === "second") {
         const value = Math.round(diffInSeconds / seconds);
-        return new Intl.RelativeTimeFormat('en', { numeric: "auto" }).format(value, unit);
+        return new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(value, unit);
       }
     }
   }
 
   new MutationObserver(() => {
     convertToLocalTime();
-  }).observe(document, { childList: true, subtree: true });
+  }).observe(document, {
+    childList: true,
+    subtree: true
+  });
 
   setInterval(() => {
     for (const elDate of document.querySelectorAll(".update small[data-timestamp]")) {

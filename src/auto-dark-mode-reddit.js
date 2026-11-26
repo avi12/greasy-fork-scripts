@@ -25,7 +25,10 @@
    */
   const getElDarkToggle = () => document.querySelector("#darkmode-list-item faceplate-switch-input");
 
-  const OBSERVER_OPTIONS = { childList: true, subtree: true };
+  const OBSERVER_OPTIONS = {
+    childList: true,
+    subtree: true
+  };
 
   function openProfileDrawerAndToggleTheme() {
     const { activeElement } = document;
@@ -35,14 +38,17 @@
       if (!elDarkToggle) {
         return;
       }
+
       const { shadowRoot } = elDarkToggle;
       if (!shadowRoot) {
         return;
       }
+
       const elDarkToggleInput = shadowRoot.querySelector("input");
       if (!elDarkToggleInput) {
         return;
       }
+
       observer.disconnect();
       requestAnimationFrame(() => {
         elDarkToggle.click();
@@ -63,6 +69,7 @@
     const themeCurrent = document.cookie.match(/theme=([12])/)[1] === "1" ? "light" : "dark";
     const isChangeTheme = themeNew !== themeCurrent;
     observer.disconnect();
+
     if (!isChangeTheme) {
       return;
     }

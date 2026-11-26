@@ -21,25 +21,24 @@
     const body = await (await fetch(location.href, { credentials: "include" })).text();
     const ytInitialData = JSON.parse(body.match(/ytInitialData\s*=\s*({.+?})\s*;/)[1]);
 
-    const contents = ytInitialData.contents
-      .twoColumnBrowseResultsRenderer.tabs[0]
-      .tabRenderer.content.richGridRenderer.contents;
+    const contents =
+      ytInitialData.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.content.richGridRenderer.contents;
 
     for (const contentItem of contents) {
       const videoRenderer = contentItem.richItemRenderer?.content?.videoRenderer;
       const videoId = videoRenderer?.videoId;
-
       if (videoId) {
         const isLive = videoRenderer.badges?.[0]?.metadataBadgeRenderer?.label === "LIVE";
-
         if (isLive) {
           if (!lastLiveVideoId) {
             lastLiveVideoId = videoId;
             return;
           }
+
           if (lastLiveVideoId !== videoId) {
             location.reload();
           }
+
           return;
         }
 
@@ -47,9 +46,11 @@
           lastNonLiveVideoId = videoId;
           return;
         }
+
         if (lastNonLiveVideoId !== videoId) {
           location.reload();
         }
+
         return;
       }
     }

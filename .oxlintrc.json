@@ -1,9 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": [
-    "./node_modules/oxlint-config-avi12/browser.json",
-    "./node_modules/oxlint-plugin-naming/preset.json"
-  ],
+  "extends": ["./node_modules/oxlint-config-avi12/browser.json", "./node_modules/oxlint-plugin-naming/preset.json"],
   "globals": {
     "GM": "readonly",
     "GM_addStyle": "readonly",
@@ -22,25 +19,15 @@
         "allowedNames": [
           {
             "reason": "ChatGPT's usage endpoint spells its response keys in snake_case",
-            "names": [
-              "used_percent",
-              "reset_at",
-              "rate_limit",
-              "primary_window",
-              "secondary_window"
-            ]
+            "names": ["used_percent", "reset_at", "rate_limit", "primary_window", "secondary_window"]
           },
           {
             "reason": "HTTP header name",
-            "names": [
-              "Authorization"
-            ]
+            "names": ["Authorization"]
           }
         ]
       }
     ]
   },
-  "ignorePatterns": [
-    "node_modules/**"
-  ]
+  "ignorePatterns": ["node_modules/**"]
 }

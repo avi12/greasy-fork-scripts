@@ -24,5 +24,8 @@
     setInterval(() => {
       elReloadUsage.click();
     }, 5000);
-  }).observe(document, { childList: true, subtree: true });
+  }).observe(document, {
+    childList: true,
+    subtree: true
+  });
 })();

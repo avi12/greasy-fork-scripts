@@ -182,10 +182,12 @@ function isLeafDiv({ element, pattern }) {
 }
 
 function findLeafDivs({ root, pattern }) {
-  return [...root.querySelectorAll("div")].filter(element => isLeafDiv({
-    element,
-    pattern
-  }));
+  return [...root.querySelectorAll("div")].filter(element =>
+    isLeafDiv({
+      element,
+      pattern
+    })
+  );
 }
 
 function findWidgetContainer(elPercentage) {
