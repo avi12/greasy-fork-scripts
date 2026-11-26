@@ -24,7 +24,8 @@
    */
   function syncTheme() {
     const isPageDark = document.body.classList.contains("dark_mode");
-    if (isPageDark === darkQuery.matches) {
+    const isInSync = isPageDark === darkQuery.matches;
+    if (isInSync) {
       return;
     }
 
@@ -37,7 +38,8 @@
   addEventListener("focus", syncTheme);
   addEventListener("pageshow", syncTheme);
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
+    const isVisible = document.visibilityState === "visible";
+    if (isVisible) {
       syncTheme();
     }
   });
