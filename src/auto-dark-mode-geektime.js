@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Auto Dark Mode for Geektime
 // @namespace    http://tampermonkey.net/
-// @version      0.1
+// @version      0.2
 // @description  Automatically switches the theme based on your OS dark mode preference, on desktop and mobile
 // @author       Avi (https://avi12.com)
 // @copyright    2026 Avi (https://avi12.com)
@@ -16,25 +16,31 @@
 
   const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 
-  const elThemeMenuToggle = document.querySelector(".click-hidden[title*='דארק מוד']");
-
   /**
-   * @param {boolean} isOsDark
-   * @returns {boolean}
+   * Compares the OS preference with the theme this page is actually showing.
+   * The saved setting in localStorage can't be trusted: it is shared by every
+   * Geektime tab, so once one tab flips it, the others would think they're
+   * already in sync and stay on the old theme.
    */
-  function isChangeTheme(isOsDark) {
-    const userSettings = JSON.parse(localStorage.getItem("userSettings") || "{}");
-    const isUserDark = userSettings.style === "dark";
-    return isUserDark !== isOsDark;
+  function syncTheme() {
+    const isPageDark = document.body.classList.contains("dark_mode");
+    if (isPageDark === darkQuery.matches) {
+      return;
+    }
+
+    document.querySelector(".header__btn__switch .click-hidden")?.click();
   }
 
-  darkQuery.addEventListener("change", e => {
-    if (isChangeTheme(e.matches) && elThemeMenuToggle) {
-      elThemeMenuToggle.click();
+  darkQuery.addEventListener("change", syncTheme);
+
+  // Background tabs can miss the change event, so re-check when the tab comes back
+  addEventListener("focus", syncTheme);
+  addEventListener("pageshow", syncTheme);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      syncTheme();
     }
   });
 
-  if (isChangeTheme(darkQuery.matches)) {
-    elThemeMenuToggle.click();
-  }
+  syncTheme();
 })();
